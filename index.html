@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio - ClassConnect</title>
+    <style>
+        :root {
+            --primary-color: #2b5876;
+            --secondary-color: #4e4376;
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Abas / Tabs Nav */
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            background-color: #e0e0e0;
+            color: #555;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background-color: #d0d0d0;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* Conteúdo das Abas */
+        .tab-content {
+            display: none;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Estilização para as Novas Imagens das Abas */
+        .project-logo-container, .client-logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .project-logo {
+            max-width: 180px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .client-logo {
+            max-width: 320px;
+            width: 100%;
+            height: auto;
+        }
+
+        /* Aba 2: Equipe Fixa */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .member-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .member-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid var(--primary-color);
+        }
+
+        .member-info {
+            margin-bottom: 15px;
+        }
+
+        .member-name {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .member-role {
+            color: #666;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .member-linkedin {
+            display: inline-block;
+            color: #0077b5;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 5px 15px;
+            border: 1px solid #0077b5;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            margin-top: auto;
+        }
+
+        .member-linkedin:hover {
+            background-color: #0077b5;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ClassConnect</h1>
+        <p>Soluções Tecnológicas Integradas para Organização Acadêmica</p>
+    </header>
+
+    <!-- Navegação por Abas -->
+    <nav class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab(event, 'projeto')">O Projeto</button>
+        <button class="tab-btn" onclick="openTab(event, 'equipe')">A Equipe</button>
+        <button class="tab-btn" onclick="openTab(event, 'cliente')">O Cliente</button>
+    </nav>
+
+    <!-- Aba 1: O Projeto -->
+    <section id="projeto" class="tab-content active">
+        <div class="project-logo-container">
+            <img src="./Logo.png" alt="Logomarca ClassConnect" class="project-logo">
+        </div>
+        <h2>Sobre o ClassConnect</h2>
+        <p>O <strong>ClassConnect</strong> é uma plataforma digital desenvolvida com o propósito de otimizar a gestão de rotinas de estudo, centralizar fluxos de informação e viabilizar a disponibilização estruturada de materiais didáticos. O sistema foi projetado para mitigar a fragmentação de canais de comunicação comumente observada no ambiente acadêmico.</p>
+        <p>Por meio de uma interface intuitiva de e-commerce e ferramentas dinâmicas de organização, o ClassConnect atua como um hub centralizado. Ele permite que estudantes gerenciem seus cronogramas com eficiência, garantindo ao mesmo tempo um canal seguro e prático para o compartilhamento e aquisição de conteúdos voltados ao aprimoramento intelectual e profissional.</p>
+    </section>
+
+    <!-- Aba 2: A Equipe -->
+    <section id="equipe" class="tab-content">
+        <h2>Membros do Projeto</h2>
+        
+        <div class="team-grid">
+            
+            <!-- CAIROS -->
+            <div class="member-card">
+                <img src="./cairos.jpeg" alt="Foto de Cairos Emanuel" class="member-img">
+                <div class="member-info">
+                    <div class="member-name">Cairos Emanuel de Sena Andrade</div>
+                    <div class="member-role">Scrum Master</div>
+                </div>
+                <a href="https://www.linkedin.com/in/cairos-emanuel-de-sena-andrade-87b1153b7" target="_blank" class="member-linkedin">LinkedIn</a>
+            </div>
+
+            <!-- CAUÃ -->
+            <div class="member-card">
+                <img src="./caua.jpeg" alt="Foto de Cauã Filipe" class="member-img">
+                <div class="member-info">
+                    <div class="member-name">Cauã Filipe de Sena Andrade</div>
+                    <div class="member-role">QA</div>
+                </div>
+                <a href="https://www.linkedin.com/in/cau%C3%A3-andrade-56ab2b3b6?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="member-linkedin">LinkedIn</a>
+            </div>
+
+            <!-- EMANUEL -->
+            <div class="member-card">
+                <img src="./Emanuel .jpeg" alt="Foto de Emanuel Davi" class="member-img">
+                <div class="member-info">
+                    <div class="member-name">Emanuel Davi Araujo Cabral Santos</div>
+                    <div class="member-role">Desenvolvedor Front-end</div>
+                </div>
+                <a href="https://www.linkedin.com/in/emanuel-davi-araujo-cabral-santos-444993356/" target="_blank" class="member-linkedin">LinkedIn</a>
+            </div>
+
+            <!-- HUMBERTO -->
+            <div class="member-card">
+                <img src="./humberto.jpeg" alt="Foto de Humberto Gubert" class="member-img">
+                <div class="member-info">
+                    <div class="member-name">Humberto Gubert</div>
+                    <div class="member-role">Desenvolvedor Front-end / Back-end</div>
+                </div>
+                <a href="https://www.linkedin.com/in/humberto-gubert-120373367/" target="_blank" class="member-linkedin">LinkedIn</a>
+            </div>
+
+            <!-- SAMUEL -->
+            <div class="member-card">
+                <img src="./Samuel.jpeg" alt="Foto de Samuel Costa" class="member-img">
+                <div class="member-info">
+                    <div class="member-name">Samuel Costa Pinto de Mesquita</div>
+                    <div class="member-role">Desenvolvedor Front-end / Back-end</div>
+                </div>
+                <a href="https://www.linkedin.com/in/samuel-costa-992b78365?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="member-linkedin">LinkedIn</a>
+            </div>
+
+            <!-- SYDNEY -->
+            <div class="member-card">
+                <img src="./sydney.jpeg" alt="Foto de Sydney Fernando" class="member-img">
+                <div class="member-info">
+                    <div class="member-name">Sydney Fernando Sabino Mendes</div>
+                    <div class="member-role">Product Owner (P.O.)</div>
+                </div>
+                <a href="https://www.linkedin.com/in/sydney-fernando-3ab566237?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="member-linkedin">LinkedIn</a>
+            </div>
+
+            <!-- GUILHERME -->
+            <div class="member-card">
+                <img src="./guilherme.png" alt="Foto de Guilherme Almeida" class="member-img">
+                <div class="member-info">
+                    <div class="member-name">Guilherme Almeida Coelho</div>
+                    <div class="member-role">Desenvolvedor Back-end</div>
+                </div>
+                <a href="https://www.linkedin.com/in/guilherme-almeida-coelho-25a2542b6/" target="_blank" class="member-linkedin">LinkedIn</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Aba 3: O Cliente -->
+    <section id="cliente" class="tab-content">
+        <div class="client-logo-container">
+            <img src="./Uniceplac.png" alt="Logo Uniceplac" class="client-logo">
+        </div>
+        <h2>Estudo de Caso Institucional: Uniceplac</h2>
+        <p>No âmbito deste projeto acadêmico, o Centro Universitário Uniceplac foi selecionado como o cliente e parceiro institucional para validação e aplicação prática do sistema <strong>ClassConnect</strong>.</p>
+        <p>A escolha da instituição justifica-se pela necessidade de alinhar os requisitos de software a um ambiente educacional real complexo, que engloba múltiplos cursos, corpos docentes e uma comunidade estudantil expressiva. A análise do ecossistema da Uniceplac permitiu mapear demandas operacionais urgentes em termos de centralização de materiais pedagógicos e ferramentas de engajamento discente.</p>
+        <p>Dessa forma, o ClassConnect foi modelado sob diretrizes rigorosas que simulam o atendimento às regras institucionais e às demandas de privacidade e usabilidade exigidas pelo Centro Universitário, servindo como uma solução piloto para a modernização dos ecossistemas de aprendizagem da faculdade.</p>
+    </section>
+
+    <script>
+        // Função para alternar entre as abas
+        function openTab(evt, tabId) {
+            const tabContents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = "none";
+            }
+
+            const tabButtons = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+
+            document.getElementById(tabId).style.display = "block";
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
